@@ -1,0 +1,175 @@
+﻿/* Общие стили для страницы */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f6;
+    color: #333;
+    margin: 40px auto;
+    max-width: 800px;
+    padding: 0 20px;
+}
+
+/* Заголовки */
+h1 {
+    color: #2c3e50;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+h3 {
+    color: #34495e;
+    margin-top: 40px;
+    margin-bottom: 15px;
+}
+
+/* Формы */
+form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+    form input[type="text"] {
+        flex-grow: 1;
+        padding: 10px 15px;
+        border: 1.5px solid #ccc;
+        border-radius: 6px;
+        font-size: 16px;
+        transition: border-color 0.3s ease;
+    }
+
+        form input[type="text"]:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 5px rgba(52, 152, 219, 0.5);
+        }
+
+    form input[type="submit"] {
+        background-color: #3498db;
+        color: white;
+        border: none;
+        padding: 10px 25px;
+        font-size: 16px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+
+        form input[type="submit"]:hover {
+            background-color: #2980b9;
+        }
+
+/* Форма редактирования */
+#editForm {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+    display: none; /* скрыта по умолчанию */
+}
+
+    #editForm form {
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    #editForm input[type="text"] {
+        flex-grow: 1;
+        margin-right: 10px;
+    }
+
+    #editForm input[type="checkbox"] {
+        transform: scale(1.4);
+        margin-right: 10px;
+    }
+
+    #editForm a {
+        color: #e74c3c;
+        font-size: 24px;
+        font-weight: bold;
+        cursor: pointer;
+        margin-left: 10px;
+        user-select: none;
+        transition: color 0.3s ease;
+    }
+
+        #editForm a:hover {
+            color: #c0392b;
+        }
+
+/* Таблица */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th, td {
+    text-align: left;
+    padding: 15px 20px;
+    border-bottom: 1px solid #eee;
+    vertical-align: middle;
+}
+
+th {
+    background-color: #3498db;
+    color: white;
+    font-weight: 600;
+}
+
+tr:hover {
+    background-color: #f1f9ff;
+}
+
+/* Кнопки */
+button {
+    background-color: #3498db;
+    border: none;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s ease;
+    margin: 0 5px;
+}
+
+    button:hover {
+        background-color: #2980b9;
+    }
+
+/* Счётчик */
+#counter {
+    font-weight: 600;
+    margin-top: 10px;
+    color: #555;
+}
+
+/* Мобильная адаптивность */
+@media (max-width: 600px) {
+    form {
+        flex-direction: column;
+    }
+
+        form input[type="submit"] {
+            width: 100%;
+        }
+
+    #editForm form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #editForm a {
+        margin-left: 0;
+        margin-top: 10px;
+        align-self: flex-end;
+    }
+
+    table, th, td {
+        font-size: 14px;
+    }
+}

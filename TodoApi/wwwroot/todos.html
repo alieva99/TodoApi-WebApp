@@ -1,0 +1,56 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>To-do CRUD</title>
+    <link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+    <h1>To-Dos for Category </h1>
+    <form action="javascript:void(0);" method="POST" onsubmit="addItem()">
+        <input type="text" id="add-name" placeholder="New to-do">
+        <input type="submit" value="Add">
+    </form>
+
+    <div id="editForm">
+        <h3>Edit</h3>
+        <form action="javascript:void(0);" onsubmit="updateItem()">
+            <input type="hidden" id="edit-id">
+            <input type="checkbox" id="edit-isComplete">
+            <input type="text" id="edit-name">
+            <input type="submit" value="Save">
+            <a onclick="closeInput()" aria-label="Close">&#10006;</a>
+        </form>
+    </div>
+    <p id="counter"></p>
+    <table>
+        <tr>
+            <th>Is Complete?</th>
+            <th>Name</th>
+            <th></th>
+            <th></th>
+        </tr>
+        <tbody id="todos"></tbody>
+    </table>
+    <script src="js/todos.js" asp-append-version="true"></script>
+    <script type="text/javascript">
+        getTodosByCategory();
+    </script>
+    <button id="back-to-categories" style="margin-top: 20px; display: block; width: 100%; max-width: 300px;">
+        ⬅ Back to Categories
+    </button>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const backButton = document.getElementById("back-to-categories");
+
+            if (backButton) {
+                backButton.addEventListener("click", function () {
+                    window.location.href = "https://localhost:7297/index.html";  // ← Верный путь к странице категорий
+                });
+            } else {
+                console.error("❌ Кнопка 'Back to Categories' не найдена!");
+            }
+        });
+    </script>
+</body>
+</html>
